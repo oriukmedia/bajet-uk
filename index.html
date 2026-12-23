@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator bajet trip UK Paris</title>
+<meta name="claude:search" content="A phone-friendly trip budget calculator in Malay for a UK and Paris holiday: London, Bath, Liverpool, Manchester, Edinburgh and Paris, with day trips to Old Trafford in Manchester, the Cotswolds and North Wales, and a choice of community-house rooms or a hotel in Liverpool. Choose adults, children, nights in each city and a budget style, edit any price, and see the total in ringgit per person and for the group. Navy and gold cards, a route of chosen stops, a cost breakdown with bars and a copyable summary. Also called a travel cost estimator or holiday budget planner.">
+<meta name="description" content="Kira bajet trip UK + Paris dalam RM: London, Liverpool, Manchester, Bath, Edinburgh, Paris. Untuk keluarga Malaysia, oleh Tok Adi | OriUK.">
+<meta property="og:title" content="Kalkulator bajet trip UK + Paris">
+<meta property="og:description" content="Kira bajet trip UK + Paris dalam RM, siap harga budak dan Rumah Komuniti Liverpool. Oleh Tok Adi | OriUK.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23F2B33D'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF7EF,#0E1524);--ink:light-dark(#14213D,#EDF0F6);--mut:light-dark(#5A6377,#A9B2C6);--card:light-dark(#fff,#18223A);--line:light-dark(#E7E0D2,#2B3754);--field:light-dark(#FBF7EF,#111A2D);--sel:light-dark(#14213D,#F2B33D);--selInk:light-dark(#fff,#14213D);--blue:light-dark(#2A6F97,#86C6EA);--navy:#14213D;--gold:#F2B33D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.1;margin:0;font-weight:700}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:20px max(5vw,16px) 24px}
+.hero .in{max-width:1180px;margin:0 auto;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end;gap:40px}}
+.brand{font-size:14px;color:var(--gold);font-weight:700}
+.hero h1{font-size:clamp(30px,6.4vw,48px);margin:6px 0 8px}
+.hero p{margin:0;color:#C9D1E3;max-width:46ch}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:16px 0 0;padding:0;list-style:none}
+.route li{display:flex;align-items:center;gap:6px}
+.route .st{background:#24365F;border-radius:999px;padding:6px 13px;line-height:1.25}
+.route .st b{display:block;font:700 15px Poppins,system-ui,sans-serif}
+.route .st span{font-size:13px;color:var(--gold)}
+.route .day{background:none;border:1.5px dashed #6B7EA8}
+.route .ar{color:var(--gold);font-weight:700}
+.big{background:#1F2F55;border-radius:18px;padding:18px 20px}
+.big .l{font-size:15px;color:#C9D1E3}
+.big .n{font:700 clamp(42px,11vw,62px)/1 Poppins,system-ui,sans-serif;color:var(--gold);margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.big .s{font-size:15px}
+</style>
+<header class="hero"><div class="in">
+  <div>
+    <div class="brand">Tok Adi | OriUK</div>
+    <h1>Kalkulator bajet trip UK + Paris</h1>
+    <p>Pilih bandar dan bilangan malam, pilih gaya trip, ubah mana-mana harga ikut apa yang kalian jumpa. Jumlah keluar terus dalam RM.</p>
+    <ul class="route" id="route" aria-label="Laluan cadangan"></ul>
+  </div>
+  <div class="big" aria-live="polite">
+    <div class="l" id="totL">Anggaran</div>
+    <div class="n" id="tot1">RM 0</div>
+    <div class="s" id="totS"></div>
+  </div>
+</div></header>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:20px max(5vw,16px) 32px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}#sum{position:sticky;top:16px}}
+#left{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px}
+.card h2{font-size:20px}
+.card h3{font-size:16px;margin:18px 0 2px}
+.sub{font-size:14px;color:var(--mut);margin:4px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.row>span{font-weight:500}
+.stp{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--field);flex:none;width:140px}
+.stp button{width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;flex:none;color:var(--ink)}
+.stp input{width:100%;height:44px;text-align:center;border:0;background:none;font-weight:700}
+.lbl{display:block;font-weight:500;margin:14px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
+.seg button{min-height:44px;border:0;background:none;font-weight:700;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--selInk)}
+.rate{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.rate label{display:flex;align-items:center;gap:8px;font-weight:500}
+.rate input,.ed input,.it select,.cus input[type=text]{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--field)}
+.rate input{width:84px}
+.nt{margin:6px 0 0;font-size:13.5px;color:var(--mut)}
+</style>
+<main>
+<div id="left">
+  <section class="card" id="setup">
+    <h2>Trip kalian</h2>
+    <p class="sub">Contoh: 2 dewasa, London 4 malam, Edinburgh 2, Paris 3, gaya Sederhana. Tukar ikut trip kalian.</p>
+    <div id="stpPax"></div>
+    <p class="nt">Orang sebilik termasuk budak. Bayi bawah 2 tahun: kebanyakan tiket percuma, tapi tiket kapal terbang bayi biasanya sekitar 10% harga dewasa (anggaran); tambah sebagai item sendiri.</p>
+    <h3>Malam di setiap bandar</h3>
+    <p class="nt">Letak 0 untuk bandar yang kalian tak pergi. Kalkulator anggap kalian mendarat di Heathrow, London.</p>
+    <div id="stpCity"></div>
+    <h3>Lawatan sehari</h3>
+    <p class="nt">Pergi-balik dalam sehari. Malamnya dikira di bandar tempat kalian tidur. Manchester (Old Trafford) dikira dari Liverpool.</p>
+    <div id="stpDay"></div>
+    <span class="lbl">Gaya trip</span>
+    <div class="seg" role="group" aria-label="Gaya trip"><button type="button" id="tier-0" data-tier="0">Jimat</button><button type="button" id="tier-1" data-tier="1">Sederhana</button><button type="button" id="tier-2" data-tier="2">Selesa</button></div>
+    <p class="nt">Tukar gaya akan guna semula harga contoh untuk gaya itu.</p>
+    <span class="lbl">Kadar tukaran dan penampan</span>
+    <div class="rate">
+      <label for="gbp">£1 = RM <input type="number" id="gbp" inputmode="decimal" min="0" step="any"></label>
+      <label for="eur">€1 = RM <input type="number" id="eur" inputmode="decimal" min="0" step="any"></label>
+      <label for="buf">Penampan kecemasan <input type="number" id="buf" inputmode="decimal" min="0" step="any"> %</label>
+    </div>
+    <p class="nt" style="margin-bottom:10px">Kadar pasaran Wise pada 23 Disember 2026. Kad bank atau pengurup wang biasanya caj sedikit lebih.<br>Nak tukar duit guna kadar Wise? <a href="https://wise.com/invite/ilpc/wanb51" rel="sponsored noopener">Daftar Wise guna link Tok Adi</a> (link jemputan: Tok Adi mungkin dapat ganjaran bila kalian daftar).</p>
+  </section>
+
+<style>
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.sh b{font:700 18px Poppins,system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.it{padding:12px 0;border-top:1px solid var(--line)}
+.it.na{display:none}
+.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.tg{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
+.tg input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--sel)}
+.amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0 32px}
+.ed input[type=number]{width:96px}
+.cu{font-weight:700;color:var(--mut)}
+.q{color:var(--mut);font-size:14px}
+.rs{min-height:44px;border:0;background:none;color:var(--blue);text-decoration:underline;padding:0 6px;cursor:pointer}
+.it>.nt{margin-left:32px}
+.it.off .tg span,.it.off .amt{opacity:.45}
+.cus .top input[type=text]{flex:1}
+.cus .ed{margin-left:0}
+.cus .ed input.qn{width:64px}
+.rkb .seg{margin:10px 0 4px 32px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rkb>.top b.amt{margin-left:auto}
+.rkh{font-weight:700;padding-left:32px}
+.rkr{padding:10px 0 0 32px}
+.rkr .ed{margin-left:32px}
+.rkr .nt{margin-left:32px}
+.rkb .nt.rkn{margin-left:32px}
+.warn{color:light-dark(#C8283C,#F0707F);font-weight:500}
+.add{width:100%;min-height:48px;margin:6px 0 10px;border:1.5px dashed var(--line);border-radius:12px;background:none;font-weight:700;cursor:pointer;color:var(--ink)}
+</style>
+  <div id="secs"></div>
+</div>
+
+<style>
+#sum .card{padding-bottom:16px}
+.br{margin:12px 0}
+.br .h{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.br .h b{font-variant-numeric:tabular-nums}
+.br .t{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:5px}
+.br .f{height:100%;background:var(--sel);border-radius:6px}
+.tl{margin:14px 0 0}
+.tl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.tl dt{color:var(--mut)}
+.tl dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .g dt{color:var(--ink);font-weight:700}
+.tl .g dd{font:700 24px Poppins,system-ui,sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btns button{min-height:48px;border-radius:12px;border:0;background:var(--sel);color:var(--selInk);font-weight:700;padding:0 12px;cursor:pointer;flex:1;white-space:nowrap}
+.btns .ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+#copyTxt{width:100%;height:200px;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--field);font-size:14px}
+</style>
+<aside id="sum">
+  <section class="card">
+    <h2>Ringkasan</h2>
+    <div id="bars"></div>
+    <dl class="tl">
+      <div><dt>Jumlah sebelum penampan</dt><dd id="sSub"></dd></div>
+      <div><dt id="sBufL">Penampan kecemasan</dt><dd id="sBuf"></dd></div>
+      <div class="g"><dt id="sGrpL">Jumlah semua</dt><dd id="sGrp"></dd></div>
+      <div class="g"><dt>Purata seorang</dt><dd id="sOne"></dd></div>
+      <div><dt>Belanja di darat sehari, purata seorang (tanpa tiket kapal terbang)</dt><dd id="sDay"></dd></div>
+    </dl>
+    <div class="btns"><button type="button" id="copy">Salin ringkasan</button><button type="button" id="reset" class="ghost">Set semula</button></div>
+    <p id="msg" class="nt" role="status"></p>
+    <textarea id="copyTxt" hidden readonly aria-label="Teks ringkasan"></textarea>
+  </section>
+</aside>
+</main>
+
+<style>
+.src{background:var(--card);border-top:1px solid var(--line);padding:28px max(5vw,16px) 40px}
+.src .in{max-width:1180px;margin:0 auto}
+.src h2{font-size:22px;margin-bottom:6px}
+.src ul{margin:12px 0;padding-left:20px;columns:2 340px;column-gap:40px}
+.src li{margin:0 0 8px;break-inside:avoid}
+.src summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--blue);cursor:pointer}
+.src .disc{color:var(--mut);font-size:14px;max-width:80ch}
+.src .cta{font-weight:500}
+.src .cp{font-size:14px;color:var(--mut)}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--navy);color:#fff;padding:10px 16px;box-shadow:0 -4px 18px rgba(0,0,0,.18)}
+.mbar span{display:block;font-size:13px;color:#C9D1E3}
+.mbar b{font:700 19px Poppins,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.mbar a{color:var(--navy);background:var(--gold);font-weight:700;text-decoration:none;border-radius:10px;padding:10px 14px;min-height:44px;display:flex;align-items:center}
+@media(max-width:899px){body{padding-bottom:78px}}
+@media(min-width:900px){.mbar{display:none}}
+</style>
+<section class="src" id="sumber"><div class="in">
+  <h2>Nota harga</h2>
+  <p>Harga contoh disemak pada 23 Disember 2026. Angka bertanda anggaran ialah purata pasaran. Isi harga sebenar bila kalian tempah.</p>
+  <details><summary>Lihat sumber harga</summary>
+  <ul>
+    <li>ETA UK £20: <a href="https://www.gov.uk/eta">GOV.UK</a></li>
+    <li>Had harian tube zon 1–2 £8.90, Piccadilly line ke Heathrow £5.90: <a href="https://tfl.gov.uk/fares/">TfL</a></li>
+    <li>Tren London–Edinburgh dari £41.40: <a href="https://www.lner.co.uk/trains-to-edinburgh">LNER</a></li>
+    <li>Tren London–Manchester dan London–Liverpool dari £14 kalau tempah awal: <a href="https://www.thetrainline.com/train-times/london-to-manchester">Trainline</a></li>
+    <li>Tren London–Bath dari £24 tempah awal: <a href="https://www.seat61.com/london-to-bath-by-train.htm">Seat61</a></li>
+    <li>Bas Manchester £2 sekali jalan, had £5 sehari: <a href="https://tfgm.com/get-on-board">TfGM Bee Network</a></li>
+    <li>Bas Liverpool City Region £2 sekali jalan: <a href="https://www.liverpoolcityregion-ca.gov.uk/mayor-rotherams-2-bus-fare-now-available-across-the-liverpool-city-region/">Liverpool City Region</a></li>
+    <li>Caj pelawat Liverpool £2 sebilik semalam di hotel besar: <a href="https://liverpool.gov.uk/council/consultation-and-engagement/consultation-results/results-of-the-accommodation-bid-alteration-ballot-on-the-introduction-of-a-visitor-charge-in-liverpool">Liverpool City Council</a></li>
+    <li>Bas Edinburgh City DAY £6: <a href="https://www.lothianbuses.com/our-services/lothian-city-buses">Lothian Buses</a></li>
+    <li>Levi pelawat Edinburgh 5%, maksimum 5 malam: <a href="https://www.edinburgh.gov.uk/visitorlevy">City of Edinburgh Council</a></li>
+    <li>Anfield Stadium Tour & Museum £25: <a href="https://bookings.liverpoolfc.com/stadiumtours/booking/pricing.htm">Liverpool FC</a></li>
+    <li>Tren Liverpool–Manchester dari £2.70 sehala tempah awal: <a href="https://www.thetrainline.com/train-times/liverpool-lime-street-to-manchester">Trainline</a></li>
+    <li>Old Trafford Stadium Tour & Museum dari £25, budak £15: <a href="https://www.manutd.com/en/club/visit-old-trafford/museum-stadium-tours">manutd.com</a></li>
+    <li>Roman Baths £22.50–£32 online: <a href="https://www.romanbaths.co.uk/tickets">romanbaths.co.uk</a></li>
+    <li>Edinburgh Castle £23.50 online: <a href="https://www.historicenvironment.scot/visit-a-place/places/edinburgh-castle/prices-and-times/">Historic Environment Scotland</a></li>
+    <li>Tower of London £38: <a href="https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/">Historic Royal Palaces</a></li>
+    <li>London Eye dari £29: <a href="https://www.londoneye.com/">londoneye.com</a></li>
+    <li>Eurostar dari £39 sehala; budak 4–11 tahun diskaun 30%–50%, bawah 4 percuma atas riba: <a href="https://www.eurostar.com/uk-en/travel-info/travel-planning/travel-with-children">eurostar.com</a></li>
+    <li>Tambang Paris 2027 (Navigo Day €12.60, lapangan terbang €14.90): <a href="https://www.iledefrance-mobilites.fr/">Île-de-France Mobilités</a></li>
+    <li>Cukai pelancong Paris 2026: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A17929">service-public.gouv.fr</a></li>
+    <li>Menara Eiffel: <a href="https://www.toureiffel.paris/en/rates-opening-times">toureiffel.paris</a> (harga 2027 €37.70 dilaporkan media; sahkan di laman rasmi)</li>
+    <li>Louvre €32 untuk pelawat luar EU, percuma untuk bawah 18 tahun: <a href="https://www.louvre.fr/en/hours-admission-directions/admission">louvre.fr</a></li>
+    <li>Kadar tukaran: <a href="https://wise.com/gb/currency-converter/">Wise</a></li>
+    <li>Hotel, makan, tour sehari, insurans, SIM, tiket kapal terbang, ole-ole dan harga budak yang tak bertanda: anggaran daripada tinjauan harga pasaran 2026</li>
+  </ul>
+  </details>
+  <p class="disc">Anggaran sahaja, bukan sebut harga. Syarat masuk UK dan Schengen boleh berubah: semak GOV.UK sebelum terbang. Bukan nasihat imigresen, undang-undang atau kewangan.</p>
+  <p class="cta">Ikut Tok Adi di TikTok Tok AdiOriUK (@marhaidihanafi) · linktr.ee/OriUK<br>Tukar duit dengan Wise: <a href="https://wise.com/invite/ilpc/wanb51" rel="sponsored noopener">link jemputan Tok Adi</a> (Tok Adi mungkin dapat ganjaran)<br>#KisahPlanetLiverpool #SetiapDestinasiAdaCerita #TokAdiOriUK</p>
+  <p class="cp">© 2026 Tok Adi | OriUK. Untuk kegunaan peribadi pembeli sahaja.</p>
+</div></section>
+
+<div class="mbar" id="mbar"><div><span id="mGrpL">Jumlah semua</span><b id="mGrp">RM 0</b></div><div><span>Purata seorang</span><b id="mOne">RM 0</b></div><a href="#sum">Ringkasan</a></div>
+
+<script>
+{
+const SECS=[['pre','Sebelum terbang'],['stay','Penginapan'],['move','Pengangkutan'],['food','Makan'],['see','Tempat menarik dan tour'],['misc','Lain-lain']];
+const TIER=['Jimat','Sederhana','Selesa'];
+const CUR={GBP:'£',EUR:'€',MYR:'RM'};
+const CITY=[['lon','London'],['bat','Bath'],['liv','Liverpool'],['man','Manchester'],['edi','Edinburgh'],['par','Paris']];
+const DAY=[['mcd','Manchester (Old Trafford)'],['cot','Cotswolds'],['nwa','North Wales']];
+const NAME=Object.fromEntries([...CITY,...DAY]);
+const ROUTE=['lon','bat','cot','liv','mcd','nwa','man','edi','par'];
+const UK=['bat','liv','man','edi'];
+const LEG={edi:'up',man:'tMan',liv:'tLiv',bat:'tBat'};
+const RK=[
+ {id:'rkBR',k:'br',n:'Bilik Bunga Raya',cap:2,note:'2 orang sebilik, tandas dalam bilik. Di tingkat paling atas (tingkat 2), naik tangga.'},
+ {id:'rkSE',k:'se',n:'Bilik Seroja',cap:3,note:'3 orang sebilik, tandas dalam bilik. Di tingkat paling atas (tingkat 2), naik tangga.'},
+ {id:'rkME',k:'me',n:'Bilik Melur',cap:4,note:'4 orang sebilik. Di aras bawah tanah (LG); tandas dikongsi di tingkat bawah (GF).'}
+];
+const RKP={rkBR:65,rkSE:75,rkME:85};
+const RKFEE=[0,30,50,75];
+const RKAUTO={1:['br'],2:['br'],3:['se'],4:['me'],5:['br','se'],6:['br','me'],7:['se','me']};
+const LIM={pax:[1,12],kid:[0,10],room:[1,4],lon:[0,21],bat:[0,21],liv:[0,21],man:[0,21],edi:[0,21],par:[0,21],mcd:[0,3],cot:[0,3],nwa:[0,3]};
+const IT=[
+ {id:'flight',ck:.75,s:'pre',t:'Tiket kapal terbang KL–London pergi-balik',c:'MYR',p:[3000,4000,5500],b:'one',n:'Anggaran. Tambang ekonomi biasanya RM4,000–5,000, tawaran murah serendah kira-kira RM2,000. Kalau balik dari Paris, tempah tiket multi-city. Budak 2–11 tahun dikira sekitar 75% (anggaran).'},
+ {id:'eta',ck:1,s:'pre',t:'ETA UK',c:'GBP',p:[20,20,20],b:'one',n:'Wajib untuk rakyat Malaysia. Mohon di GOV.UK atau app UK ETA, elak laman tiruan yang caj lebih. Budak pun perlu ETA sendiri.'},
+ {id:'ins',ck:.5,s:'pre',t:'Insurans perjalanan',c:'MYR',p:[150,250,400],b:'one',n:'Anggaran.'},
+ {id:'sim',ck:0,s:'pre',t:'eSIM atau SIM data',c:'GBP',p:[10,15,25],b:'one',n:'Anggaran. Kalau ke Paris, pastikan pelan boleh guna di Perancis juga. Budak tak dikira; biasanya kongsi data ibu bapa.'},
+
+ {id:'hLon',s:'stay',t:'Hotel London, sebilik semalam',c:'GBP',p:[85,140,210],b:'r:lon',n:'Anggaran 2026: hotel bajet zon 2 sekitar £85, 3 bintang £140, 4 bintang £210.'},
+ {id:'hBat',s:'stay',t:'Hotel Bath, sebilik semalam',c:'GBP',p:[100,150,220],b:'r:bat',n:'Anggaran. Bath antara bandar paling mahal untuk hotel, jadi tempah awal.'},
+ {id:'hLiv',s:'stay',t:'Hotel Liverpool, sebilik semalam',c:'GBP',p:[75,105,150],b:'r:liv',n:'Anggaran: purata sekitar £105 semalam. Hotel besar mungkin tambah caj pelawat £2 sebilik semalam.'},
+ {id:'hMan',s:'stay',t:'Hotel Manchester, sebilik semalam',c:'GBP',p:[75,105,150],b:'r:man',n:'Anggaran: purata sekitar £105 semalam. Sesetengah hotel pusat bandar caj pelawat £1 sebilik semalam.'},
+ {id:'hEdi',s:'stay',t:'Hotel Edinburgh, sebilik semalam',c:'GBP',p:[85,120,175],b:'r:edi',n:'Anggaran 2026: 3 bintang sekitar £87, 4 bintang £174. Jauh lebih mahal ketika festival Ogos.'},
+ {id:'levy',s:'stay',t:'Levi pelawat Edinburgh',c:'GBP',p:[0,0,0],b:'levy',n:'5% harga bilik, maksimum 5 malam, sejak 24 Julai 2026. Kalau harga hotel yang kalian isi dah termasuk levi, buang tanda.'},
+ {id:'hPar',s:'stay',t:'Hotel Paris, sebilik semalam',c:'EUR',p:[130,180,275],b:'r:par',n:'Anggaran 2026: 2 bintang sekitar €130, 3 bintang €180, 4 bintang €274.'},
+ {id:'tax',ck:0,s:'stay',t:'Cukai pelancong Paris, seorang semalam',c:'EUR',p:[3.25,5.53,8.45],b:'d:par',n:'Taxe de séjour 2026: 2 bintang €3.25, 3 bintang €5.53, 4 bintang €8.45. Dibayar di hotel; bawah 18 tahun tak dikenakan.'},
+
+ {id:'lhr',ck:0,s:'move',t:'Heathrow ke pusat London',c:'GBP',p:[5.9,5.9,15.5],b:'one',n:'Piccadilly line £5.90 dengan contactless. Elizabeth line £15.50, lebih laju. Budak bawah 11 tahun percuma dengan dewasa yang bayar.'},
+ {id:'tfl',ck:0,s:'move',t:'Tube dan bas London',c:'GBP',p:[8.9,8.9,8.9],b:'d:lon',n:'Tap kad contactless yang sama. Caj berhenti pada £8.90 sehari untuk zon 1–2. Budak bawah 11 tahun percuma dengan dewasa yang bayar.'},
+ {id:'tBat',ck:.5,s:'move',t:'Tren ke Bath',c:'GBP',p:[30,45,75],b:'p:bat',n:'GWR dari London Paddington, dari £24 kalau tempah awal. Harga lain anggaran. Budak 5–15 tahun biasanya separuh harga.'},
+ {id:'tLiv',ck:.5,s:'move',t:'Tren ke Liverpool',c:'GBP',p:[30,50,90],b:'p:liv',n:'Dari London Euston, dari £14 kalau tempah awal. Dari Manchester jauh lebih murah. Harga lain anggaran. Budak 5–15 tahun biasanya separuh harga.'},
+ {id:'bLiv',ck:.5,s:'move',t:'Bas di Liverpool',c:'GBP',p:[4,4,4],b:'d:liv',n:'£2 sekali jalan di Liverpool City Region. Dikira 2 perjalanan sehari; pusat bandar boleh jalan kaki.'},
+ {id:'tMan',ck:.5,s:'move',t:'Tren ke Manchester',c:'GBP',p:[30,50,90],b:'p:man',n:'Dari London Euston, dari £14 kalau tempah awal. Harga lain anggaran. Budak 5–15 tahun biasanya separuh harga.'},
+ {id:'bMan',ck:.5,s:'move',t:'Bas di Manchester',c:'GBP',p:[4,4,4],b:'d:man',n:'£2 sekali jalan, had £5 sehari untuk bas Bee Network. Dikira 2 perjalanan sehari.'},
+ {id:'tMcd',ck:.5,s:'move',t:'Tren pergi-balik Liverpool–Manchester',c:'GBP',p:[15,20,30],b:'t:mcd',n:'Untuk lawatan sehari ke Old Trafford. Tiket sehala dari £2.70 kalau tempah awal; angka ini anggaran pergi-balik termasuk tram ke stadium. Budak 5–15 tahun biasanya separuh harga.'},
+ {id:'up',ck:.5,s:'move',t:'Tren ke Edinburgh',c:'GBP',p:[45,70,110],b:'p:edi',n:'LNER dari London, dari £41.40 kalau tempah 3 minggu awal. Harga lain anggaran. Budak 5–15 tahun biasanya separuh harga.'},
+ {id:'ebus',cp:[3,3,3],s:'move',t:'Bas Edinburgh, tiket sehari',c:'GBP',p:[6,6,6],b:'d:edi',n:'City DAY £6 (tap contactless £5.70), budak £3.'},
+ {id:'down',ck:.5,s:'move',t:'Tren balik ke London',c:'GBP',p:[0,0,0],b:'p:anyUK',n:'Dari bandar terakhir ke London. Harga ikut bandar paling jauh yang kalian pilih; ubah kalau perlu. Budak biasanya separuh harga.'},
+ {id:'euro',ck:.7,s:'move',t:'Eurostar London ke Paris',c:'GBP',p:[60,90,150],b:'p:par',n:'Dari £39 sehala, naik bila dekat tarikh (angka di sini anggaran). Budak 4–11 tahun diskaun 30%–50%; bawah 4 tahun percuma atas riba. Pasport Malaysia bebas visa Schengen 90 hari; ETIAS belum beroperasi.'},
+ {id:'navi',ck:.5,s:'move',t:'Metro Paris, Navigo Day',c:'EUR',p:[12.6,12.6,12.6],b:'d:par',n:'Harga mulai 1 Januari 2027. Tiket sekali jalan €2.60. Budak dikira separuh harga (anggaran).'},
+ {id:'cdg',ck:.5,s:'move',t:'Paris ke lapangan terbang CDG',c:'EUR',p:[14.9,14.9,14.9],b:'p:par',n:'Tiket lapangan terbang 2027.'},
+ {id:'lhr2',ck:0,s:'move',t:'London ke Heathrow untuk pulang',c:'GBP',p:[5.9,5.9,15.5],b:'p:noPar',n:'Dikira hanya kalau tak ke Paris.'},
+
+ {id:'fLon',ck:.6,s:'food',t:'Makan di London',c:'GBP',p:[20,35,55],b:'d:lon',n:''},
+ {id:'fBat',ck:.6,s:'food',t:'Makan di Bath',c:'GBP',p:[20,35,55],b:'d:bat',n:''},
+ {id:'fLiv',ck:.6,s:'food',t:'Makan di Liverpool',c:'GBP',p:[18,30,50],b:'d:liv',n:''},
+ {id:'fMan',ck:.6,s:'food',t:'Makan di Manchester',c:'GBP',p:[18,30,50],b:'d:man',n:''},
+ {id:'fEdi',ck:.6,s:'food',t:'Makan di Edinburgh',c:'GBP',p:[20,35,55],b:'d:edi',n:''},
+ {id:'fPar',ck:.6,s:'food',t:'Makan di Paris',c:'EUR',p:[25,40,65],b:'d:par',n:''},
+
+ {id:'tow',cp:[19,19,19],s:'see',t:'Tower of London',c:'GBP',p:[38,38,38],b:'p:lon',n:'Harga dewasa online, tanpa derma. Budak 5–15 tahun £19.'},
+ {id:'eye',cp:[26,26,26],s:'see',t:'London Eye',c:'GBP',p:[29,29,29],b:'p:lon',n:'Dari £29 online, harga ikut tarikh. Budak 2–15 tahun dari £26.'},
+ {id:'mus',cp:[0,0,0],s:'see',t:'British Museum dan Natural History Museum',c:'GBP',p:[0,0,0],b:'p:lon',n:'Masuk percuma.'},
+ {id:'rBat',cp:[19,19,19],s:'see',t:'Roman Baths',c:'GBP',p:[27,27,27],b:'p:bat',n:'Dewasa £22.50–£32 online, ikut musim dan hari. Budak £15.50–£25.'},
+ {id:'anf',cp:[16,16,16],s:'see',t:'Anfield Stadium Tour & Museum',c:'GBP',p:[25,25,25],b:'p:liv',n:'Harga dewasa tempah awal di laman rasmi LFC. Hari perlawanan £27. Budak bawah 16 tahun £16.'},
+ {id:'dock',cp:[0,0,0],s:'see',t:'Royal Albert Dock dan Pier Head',c:'GBP',p:[0,0,0],b:'p:liv',n:'Kawasan terbuka tepi sungai, percuma.'},
+ {id:'ot',cp:[15,15,15],s:'see',t:'Old Trafford Stadium Tour & Museum',c:'GBP',p:[25,25,25],b:'p:manAny',n:'Dari £25 dewasa, budak £15. Semak harga di manutd.com.'},
+ {id:'cas',cp:[14,14,14],s:'see',t:'Edinburgh Castle',c:'GBP',p:[23.5,23.5,23.5],b:'p:edi',n:'Harga online dewasa. Di pintu £26. Budak 7–15 tahun £14, bawah 7 percuma.'},
+ {id:'eif',cp:[9.4,9.4,9.4],s:'see',t:'Menara Eiffel, puncak dengan lif',c:'EUR',p:[37.7,37.7,37.7],b:'p:par',n:'Harga lawatan mulai 11 Januari 2027 (2026: €36.70). Naik tangga ke tingkat 2 lebih murah. Budak 4–11 tahun sekitar €9.40.'},
+ {id:'lou',cp:[0,0,0],s:'see',t:'Muzium Louvre',c:'EUR',p:[32,32,32],b:'p:par',n:'Harga pelawat luar EU sejak 14 Januari 2026. Percuma untuk bawah 18 tahun.'},
+ {id:'cotT',ck:.85,s:'see',t:'Tour sehari Cotswolds',c:'GBP',p:[85,100,130],b:'t:cot',n:'Anggaran tour kumpulan dari London. Dari Bath lebih dekat dan biasanya lebih murah. Budak dikira 85% (anggaran).'},
+ {id:'nwaT',ck:.85,s:'see',t:'Tour sehari North Wales',c:'GBP',p:[59,65,85],b:'t:nwa',n:'Tour dari Liverpool atau Manchester sekitar £59–£65; ada yang termasuk tiket Caernarfon Castle. Selesa ialah anggaran. Budak dikira 85% (anggaran).'},
+
+ {id:'shop',ck:.5,s:'misc',t:'Ole-ole dan shopping',c:'MYR',p:[300,800,1500],b:'one',n:'Anggaran. Ikut kemampuan masing-masing.'}
+];
+const BY=Object.fromEntries(IT.map(i=>[i.id,i]));
+const DEF={pax:2,kid:0,room:2,lon:4,bat:0,liv:0,man:0,edi:2,par:3,mcd:0,cot:0,nwa:0,tier:1,gbp:5.36,eur:4.68,buf:10,pr:{},off:{},cus:[],livStay:'rk',rkSel:null};
+const KEY='oriuk-bajet-v1';
+const $=i=>document.getElementById(i);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const fmt=v=>'RM '+Math.round(v).toLocaleString('en-MY');
+const nice=v=>String(Math.round(v*100)/100);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=clone(DEF),last={st:{},sub:0,buf:0,one:0,grp:0};
+const cl=(k,v)=>Math.min(LIM[k][1],Math.max(LIM[k][0],v|0));
+const rate=c=>c==='GBP'?(+S.gbp||0):c==='EUR'?(+S.eur||0):1;
+const ppl=()=>S.pax+S.kid;
+const rooms=()=>Math.ceil(ppl()/Math.max(1,S.room));
+const anyUK=()=>UK.some(k=>S[k]>0);
+const rkSel=()=>S.rkSel||RKAUTO[ppl()]||['br','se','me'];
+const rkPrice=id=>(id in S.pr)?S.pr[id]:RKP[id];
+function rk(){
+  const sel=rkSel(),rooms=RK.filter(r=>sel.includes(r.k));
+  const cap=rooms.reduce((a,r)=>a+r.cap,0),night=rooms.reduce((a,r)=>a+(+rkPrice(r.id)||0),0);
+  const missing=rooms.some(r=>rkPrice(r.id)==null),fee=RKFEE[rooms.length]||0;
+  return{sel,cap,missing,fee,n:rooms.length,amt:(night*S.liv+fee)*rate('GBP')};
+}
+const useRK=()=>S.liv>0&&S.livStay==='rk';
+function pr(it){
+  if(it.id in S.pr)return S.pr[it.id];
+  if(it.id==='down'){let m=0;for(const k of UK)if(S[k]>0)m=Math.max(m,pr(BY[LEG[k]]));return m;}
+  return it.p[S.tier];
+}
+const kc=it=>it.cp?it.cp[S.tier]:pr(it)*(it.ck??1);
+const heads=it=>S.pax*pr(it)+S.kid*kc(it);
+const who=()=>`${S.pax} dewasa${S.kid?`, ${S.kid} budak`:''}`;
+function kidTxt(it){
+  if(!S.kid)return'';
+  if(it.cp){const v=it.cp[S.tier];return v?` · harga budak ${CUR[it.c]}${v%1?v.toFixed(2):v}`:' · budak percuma';}
+  const k=it.ck??1;
+  return k===0?' · budak percuma':k===1?'':k===.5?' · budak separuh harga':` · budak ~${Math.round(k*100)}%`;
+}
+// returns [group amount in item currency, text, hidden]
+function q(it){
+  const w=who()+kidTxt(it);
+  if(it.b==='one')return[heads(it),w,false];
+  if(it.b==='levy'){
+    const n=Math.min(S.edi,5),r=rooms();
+    if(!S.edi)return[0,'',true];
+    if(S.off.hEdi)return[0,'tiada hotel di Edinburgh',false];
+    return[0.05*pr(BY.hEdi)*n*r,`5% × ${n} malam × ${r} bilik`,false];
+  }
+  if(it.id==='hLiv'&&S.livStay==='rk')return[0,'',true];
+  const[k,c]=it.b.split(':');
+  if(c==='noPar')return S.par>0?[0,'',true]:[heads(it),w,false];
+  if(c==='manAny')return(S.man||S.mcd)?[heads(it),w,false]:[0,'',true];
+  if(c==='anyUK')return anyUK()?[heads(it),w,false]:[0,'',true];
+  const n=S[c];
+  if(!n)return[0,'',true];
+  if(k==='p')return[heads(it),w,false];
+  if(k==='t')return[heads(it)*n,`× ${n} kali · ${w}`,false];
+  if(k==='d')return[heads(it)*n,`× ${n} hari · ${w}`,false];
+  const r=rooms();
+  return[pr(it)*n*r,`× ${n} malam × ${r} bilik`,false];
+}
+const amt=it=>S.off[it.id]?0:q(it)[0]*rate(it.c);
+const camt=c=>(+c.p||0)*(+c.q||0)*rate(c.c)*(+c.g?1:ppl());
+
+const stp=(k,l)=>`<div class="row"><span>${l}</span><div class="stp"><button type="button" data-st="${k}" data-d="-1" aria-label="Kurangkan ${l}">−</button><input type="number" id="n-${k}" data-n="${k}" min="${LIM[k][0]}" max="${LIM[k][1]}" inputmode="numeric" aria-label="${l}"><button type="button" data-st="${k}" data-d="1" aria-label="Tambah ${l}">+</button></div></div>`;
+$('stpPax').innerHTML=stp('pax','Dewasa (12 tahun ke atas)')+stp('kid','Budak (2–11 tahun)')+stp('room','Orang sebilik');
+$('stpCity').innerHTML=CITY.map(([k,n])=>stp(k,n)).join('');
+$('stpDay').innerHTML=DAY.map(([k,n])=>stp(k,n)).join('');
+
+function rowHTML(it){
+  const lv=it.b==='levy';
+  return `<div class="it" id="it-${it.id}">
+<div class="top"><label class="tg"><input type="checkbox" id="on-${it.id}" data-on="${it.id}"><span>${it.t}</span></label><b class="amt" id="a-${it.id}"></b></div>
+<div class="ed">${lv?'':`<span class="cu">${CUR[it.c]}</span><input type="number" inputmode="decimal" min="0" step="any" id="p-${it.id}" data-p="${it.id}" aria-label="Harga ${it.t}">`}<span class="q" id="q-${it.id}"></span>${lv?'':`<button type="button" class="rs" id="r-${it.id}" data-r="${it.id}" hidden>Harga asal</button>`}</div>
+${it.n?`<p class="nt">${it.n}</p>`:''}
+</div>`;
+}
+function cusHTML(c){
+  return `<div class="it cus" id="it-${c.id}">
+<div class="top"><input type="text" id="ct-${c.id}" data-cf="${c.id}:t" placeholder="Nama item, contoh: Warner Bros Studio Tour" value="${esc(c.t)}" aria-label="Nama item"><b class="amt" id="a-${c.id}"></b></div>
+<div class="ed"><select id="cc-${c.id}" data-cf="${c.id}:c" aria-label="Mata wang"><option value="MYR">RM</option><option value="GBP">£</option><option value="EUR">€</option></select><input type="number" inputmode="decimal" min="0" step="any" id="cp-${c.id}" data-cf="${c.id}:p" value="${c.p||''}" placeholder="Harga" aria-label="Harga"><span class="q">×</span><input type="number" inputmode="numeric" min="0" step="1" class="qn" id="cq-${c.id}" data-cf="${c.id}:q" value="${esc(c.q)}" aria-label="Kuantiti"><select id="cg-${c.id}" data-cf="${c.id}:g" aria-label="Untuk siapa"><option value="0">setiap orang</option><option value="1">sekali untuk kumpulan</option></select><button type="button" class="rs" data-del="${c.id}">Buang</button></div>
+</div>`;
+}
+$('secs').innerHTML=SECS.map(([k,t])=>`<section class="card" id="s-${k}"><div class="sh"><h2>${t}</h2><b id="st-${k}"></b></div>${k==='food'?'<p class="sub">Angka makan ialah anggaran seorang dewasa sehari: Jimat untuk meal deal dan sekali makan halal, Selesa untuk restoran. Budak dikira 60%.</p>':''}${IT.filter(i=>i.s===k).map(rowHTML).join('')}${k==='misc'?'<div id="cus"></div><button type="button" class="add" id="addc">+ Tambah item sendiri</button>':''}</section>`).join('');
+
+$('it-hLiv').insertAdjacentHTML('beforebegin',`<div class="it rkb" id="rkb">
+<div class="top"><span class="rkh">Penginapan di Liverpool</span><b class="amt" id="a-rk"></b></div>
+<div class="seg" role="group" aria-label="Penginapan di Liverpool"><button type="button" id="lv-rk" data-lv="rk">Rumah Komuniti</button><button type="button" id="lv-hotel" data-lv="hotel">Hotel</button></div>
+<div id="rkRooms">
+${RK.map(r=>`<div class="rkr"><label class="tg"><input type="checkbox" id="rk-${r.k}" data-rk="${r.k}"><span>${r.n}</span></label><div class="ed"><span class="cu">£</span><input type="number" inputmode="decimal" min="0" step="any" id="p-${r.id}" data-p="${r.id}" placeholder="Harga" aria-label="Harga semalam ${r.n}"><span class="q">sebilik semalam</span></div><p class="nt">${r.note}</p></div>`).join('')}
+<p class="nt rkn" id="rkQ"></p>
+<p class="nt rkn">Rumah Komuniti Malaysia Liverpool. Sewa dikira ikut bilik: Bunga Raya £65, Seroja £75, Melur £85 semalam. Yuran pembersihan sekali bayar: £30 untuk 1 bilik, £50 untuk 2 bilik, £75 untuk 3 bilik. Tiada lif. Kemudahan dan ruang lain dikongsi bersama, dan kadang-kadang ada aktiviti komuniti. Tempah melalui linktr.ee/OriUK.</p>
+</div>
+</div>`);
+
+function renderCus(){
+  $('cus').innerHTML=S.cus.map(cusHTML).join('');
+  for(const c of S.cus){$('cc-'+c.id).value=c.c;$('cg-'+c.id).value=String(+c.g||0);}
+}
+function fill(){
+  for(const k of Object.keys(LIM))$('n-'+k).value=S[k];
+  document.querySelectorAll('[data-tier]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tier===S.tier)));
+  $('gbp').value=S.gbp;$('eur').value=S.eur;$('buf').value=S.buf;
+  for(const it of IT){$('on-'+it.id).checked=!S.off[it.id];const p=$('p-'+it.id);if(p)p.value=nice(pr(it));}
+  for(const r of RK){const v=rkPrice(r.id);$('p-'+r.id).value=v==null?'':nice(v);}
+  renderCus();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const stopTxt=k=>DAY.some(d=>d[0]===k)?(S[k]>1?`${S[k]} lawatan sehari`:'lawatan sehari'):`${S[k]} malam`;
+
+function calc(){
+  const st={};SECS.forEach(([k])=>st[k]=0);
+  let sub=0,flight=0;
+  if(!('down' in S.pr)){const p=$('p-down');if(p&&document.activeElement!==p)p.value=nice(pr(BY.down));}
+  for(const it of IT){
+    const a=amt(it),qq=q(it);
+    st[it.s]+=a;sub+=a;if(it.id==='flight')flight=a;
+    $('a-'+it.id).textContent=fmt(a);
+    $('q-'+it.id).textContent=qq[1];
+    const row=$('it-'+it.id);
+    row.classList.toggle('na',qq[2]);
+    row.classList.toggle('off',!!S.off[it.id]);
+    const r=$('r-'+it.id);if(r)r.hidden=!(it.id in S.pr);
+  }
+  for(const c of S.cus){const a=camt(c);st.misc+=a;sub+=a;const e=$('a-'+c.id);if(e)e.textContent=fmt(a);}
+  $('rkb').classList.toggle('na',!S.liv);
+  $('rkRooms').hidden=!useRK();
+  for(const b of document.querySelectorAll('[data-lv]'))b.setAttribute('aria-pressed',String(b.dataset.lv===S.livStay));
+  if(useRK()){
+    const R=rk();st.stay+=R.amt;sub+=R.amt;
+    $('a-rk').textContent=fmt(R.amt);
+    for(const r of RK)$('rk-'+r.k).checked=R.sel.includes(r.k);
+    let t=`× ${S.liv} malam${R.fee?`, tambah yuran pembersihan £${R.fee} sekali bayar untuk ${R.n} bilik`:''}. Bilik dipilih muat ${R.cap} orang.`;
+    if(R.cap<ppl())t+=` <span class="warn">Tak cukup untuk ${ppl()} orang: tambah bilik, atau tukar ke hotel.</span>`;
+    if(R.missing)t+=' <span class="warn">Harga bilik belum diisi.</span>';
+    $('rkQ').innerHTML=t;
+  }else $('a-rk').textContent='';
+  const bp=(+S.buf||0)/100,buf=sub*bp,grp=sub+buf,one=grp/ppl();
+  const nights=CITY.reduce((a,[k])=>a+S[k],0),days=nights+1;
+  last={st,sub,buf,one,grp};
+  SECS.forEach(([k])=>$('st-'+k).textContent=fmt(st[k]));
+  $('tot1').textContent=fmt(grp);
+  $('totL').textContent=ppl()===1?'Anggaran solo':`Anggaran untuk ${who()}`;
+  $('totS').textContent=`${TIER[S.tier]} · ${days} hari ${nights} malam${ppl()>1?` · purata ${fmt(one)} seorang`:''}`;
+  const stops=ROUTE.filter(k=>S[k]>0);
+  $('route').innerHTML=stops.length?stops.map((k,i)=>`${i?'<li class="ar" aria-hidden="true">→</li>':''}<li><div class="st${DAY.some(d=>d[0]===k)?' day':''}"><b>${NAME[k]}</b><span>${stopTxt(k)}</span></div></li>`).join(''):'<li><div class="st"><b>Pilih bandar</b><span>tambah malam di bawah</span></div></li>';
+  $('bars').innerHTML=SECS.map(([k,t])=>{const v=st[k],w=sub?v/sub*100:0;return `<div class="br"><div class="h"><span>${t}</span><b>${fmt(v)}</b></div><div class="t"><div class="f" style="width:${w.toFixed(1)}%"></div></div></div>`}).join('');
+  $('sSub').textContent=fmt(sub);
+  $('sBufL').textContent=`Penampan kecemasan ${nice(+S.buf||0)}%`;
+  $('sBuf').textContent=fmt(buf);
+  $('sOne').textContent=fmt(one);
+  $('sGrpL').textContent=`Jumlah semua (${who()})`;
+  $('sGrp').textContent=fmt(grp);
+  $('sDay').textContent=fmt((sub-flight)*(1+bp)/days/ppl());
+  $('mOne').textContent=fmt(one);$('mGrp').textContent=fmt(grp);
+  save();
+}
+
+function summary(){
+  const r=last,stops=ROUTE.filter(k=>S[k]>0).map(k=>`${NAME[k]} ${stopTxt(k)}`).join(' → ');
+  const L=[`Bajet trip UK + Paris (${TIER[S.tier]})`,`${who()} · ${stops||'belum pilih bandar'}`,''];
+  SECS.forEach(([k,t])=>L.push(`${t}: ${fmt(r.st[k])}`));
+  L.push(`Penampan ${nice(+S.buf||0)}%: ${fmt(r.buf)}`,'',`Jumlah semua: ${fmt(r.grp)}`,`Purata seorang: ${fmt(r.one)}`,'',`Kadar: £1 = RM${S.gbp}, €1 = RM${S.eur}`,'Kalkulator bajet oleh Tok Adi | OriUK · linktr.ee/OriUK');
+  return L.join('\n');
+}
+function copy(){
+  const txt=summary(),m=$('msg');
+  const fb=()=>{const ta=$('copyTxt');ta.hidden=false;ta.value=txt;ta.focus();ta.select();m.textContent='Tekan lama pada teks di bawah dan pilih Salin.';};
+  try{navigator.clipboard.writeText(txt).then(()=>{$('copyTxt').hidden=true;m.textContent='Ringkasan disalin. Tampal di WhatsApp atau Notes.';},fb);}catch(e){fb();}
+}
+let armed=0;
+function reset(b){
+  if(!armed){armed=1;b.textContent='Tekan sekali lagi untuk sahkan';setTimeout(()=>{armed=0;b.textContent='Set semula';},4000);return;}
+  armed=0;b.textContent='Set semula';S=clone(DEF);fill();calc();$('msg').textContent='Semua angka kembali ke contoh asal.';
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const d=t.dataset;
+  if(d.st){if(d.st==='pax'||d.st==='kid')S.rkSel=null;S[d.st]=cl(d.st,S[d.st]+ +d.d);$('n-'+d.st).value=S[d.st];calc();}
+  else if(d.tier!=null){S.tier=+d.tier;const keep={};for(const r of RK)if(r.id in S.pr)keep[r.id]=S.pr[r.id];S.pr=keep;fill();calc();}
+  else if(d.lv){S.livStay=d.lv==='hotel'?'hotel':'rk';calc();}
+  else if(d.r){delete S.pr[d.r];$('p-'+d.r).value=nice(pr(BY[d.r]));calc();}
+  else if(d.del){S.cus=S.cus.filter(c=>c.id!==d.del);renderCus();calc();}
+  else if(t.id==='addc'){const c={id:'c'+Date.now().toString(36),t:'',c:'MYR',p:0,q:1,g:0};S.cus.push(c);renderCus();calc();$('ct-'+c.id).focus();}
+  else if(t.id==='copy')copy();
+  else if(t.id==='reset')reset(t);
+});
+document.addEventListener('input',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.n){const v=parseInt(t.value,10);if(d.n==='pax'||d.n==='kid')S.rkSel=null;if(!isNaN(v))S[d.n]=cl(d.n,v);calc();}
+  else if(d.p){if(t.value===''&&d.p in RKP)delete S.pr[d.p];else S.pr[d.p]=Math.max(0,parseFloat(t.value)||0);calc();}
+  else if(t.id==='gbp'||t.id==='eur'||t.id==='buf'){S[t.id]=Math.max(0,parseFloat(t.value)||0);calc();}
+  else if(d.cf){
+    const[id,f]=d.cf.split(':'),c=S.cus.find(x=>x.id===id);
+    if(c){c[f]=(f==='t'||f==='c')?t.value:f==='g'?+t.value:Math.max(0,parseFloat(t.value)||0);calc();}
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.on){if(t.checked)delete S.off[d.on];else S.off[d.on]=true;calc();}
+  else if(d.rk){const s=new Set(rkSel());t.checked?s.add(d.rk):s.delete(d.rk);S.rkSel=RK.map(r=>r.k).filter(k=>s.has(k));calc();}
+  else if(d.n)t.value=S[d.n];
+});
+
+function start(data){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  const src=(data&&data.pax)?data:saved;
+  S=Object.assign(clone(DEF),src&&typeof src==='object'?src:{});
+  for(const k of Object.keys(LIM))S[k]=cl(k,+S[k]||0);
+  if(![0,1,2].includes(S.tier))S.tier=1;
+  if(typeof S.pr!=='object'||!S.pr)S.pr={};
+  if(typeof S.off!=='object'||!S.off)S.off={};
+  if(!Array.isArray(S.cus))S.cus=[];
+  if(S.livStay!=='hotel')S.livStay='rk';
+  if(!Array.isArray(S.rkSel))S.rkSel=null;
+  fill();calc();
+  window.claude?.hot?.snapshot?.(()=>S);
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
